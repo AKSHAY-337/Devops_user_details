@@ -1,0 +1,4 @@
+com\user\info\model\User.class
+com\user\info\UserInfoApplication.class
+com\user\info\service\UserInfoService.class
+com\user\info\controller\UserInfoController.class
