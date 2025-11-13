@@ -1,0 +1,16 @@
+stages: - build - test 
+variables: 
+DOCKER_DRIVER: overlay2 
+build_image: 
+stage: build 
+image: docker:latest 
+services: - docker:dind 
+script: - echo "Building Docker image..." - docker build -t userserver:latest . 
+only: - main 
+test_image: 
+stage: test 
+image: docker:latest 
+services: - docker:dind 
+script: - echo "Testing Docker image..." - docker run -d -p 8081:8081 --name userserver 
+userserver:latest - sleep 10 - docker ps | grep userserver - docker stop userserver - docker rm userserver 
+only: - main
