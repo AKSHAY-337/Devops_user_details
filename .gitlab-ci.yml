@@ -71,7 +71,6 @@ deploy_app:
     - apk add --no-cache openssh-client
     - echo "$SERVER_SSH_KEY" | tr -d '\r' > key.pem
     - chom 600 key.pem
-
   script: -ssh -o StrictHostKeyChecking=no -i key.pem $SERVER_USER@$SERVER_IP
     cd /home /uduntu /app &&
     ./ deploy.sh
