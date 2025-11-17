@@ -12,7 +12,6 @@ public class UserInfoController {
     public UserInfoController (UserInfoService userInfoService) {
         this.userInfoService = userInfoService;
     }
-
     @GetMapping
     public String getAllUsers() {
         return userInfoService.getAllUsersFromUserDetails();
