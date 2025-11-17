@@ -1,0 +1,22 @@
+services:
+  user-server:
+    build:
+      context: ./UserServer
+      dockerfile: Dockerfile
+    image: user-server:v1.2
+    container_name: user-server
+    ports:
+      - "8081:8081"
+
+  user-details:
+    build:
+      context: ./UserDetails
+      dockerfile: Dockerfile
+    image: user-details:v1.2
+    container_name: user-details
+    ports:
+      - "8083:8082"
+    environment:
+      - USER_SERVER_URL=http://user-server:8081/api/users
+    depends_on:
+      - user-server
